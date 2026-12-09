@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: node --test
+      - name: Check a staged file
+        id: present
+        uses: ./
+        with:
+          directory: .
+          assets: '["action.yml"]'
+      - name: Exercise missing file failure
+        id: missing
+        continue-on-error: true
+        uses: ./
+        with:
+          directory: .
+          assets: '["absent.zip"]'
+      - name: Verify action status and report
+        env:
+          PASS: ${{ steps.present.outputs.status }}
+          FAIL: ${{ steps.missing.outputs.status }}
+          OUTCOME: ${{ steps.missing.outcome }}
+          REPORT: ${{ steps.missing.outputs.report-path }}
+        run: |
+          test "$PASS" = pass
+          test "$FAIL" = fail
+          test "$OUTCOME" = failure
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const report = JSON.parse(readFileSync(process.env.REPORT)); if (report.assets[0].status !== "missing") process.exit(1)'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-asset-check-examples
+          path: |
+            ${{ steps.present.outputs.report-path }}
+            ${{ steps.missing.outputs.report-path }}
+          if-no-files-found: error

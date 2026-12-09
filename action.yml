@@ -1,0 +1,27 @@
+name: Release Asset Check
+description: Verify required release files, upload state, and byte sizes from disk or a GitHub Release.
+branding:
+  icon: package
+  color: blue
+inputs:
+  assets:
+    description: JSON array of required file names or objects with name, minBytes, and maxBytes.
+    required: true
+  directory:
+    description: Local directory to check. Omit this to inspect a GitHub Release.
+  tag:
+    description: GitHub Release tag. Defaults to the event tag for release workflows.
+  mode:
+    description: fail or warn when a required asset does not meet its rules.
+    default: fail
+  github-token:
+    description: Token for release mode. Requires contents read for private repositories.
+    default: ${{ github.token }}
+outputs:
+  status:
+    description: pass or fail for the asset contract.
+  report-path:
+    description: Path to the JSON audit report.
+runs:
+  using: node24
+  main: src/index.mjs
