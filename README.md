@@ -3,7 +3,9 @@
 [![CI](https://github.com/bzucker4/release-asset-check/actions/workflows/ci.yml/badge.svg)](https://github.com/bzucker4/release-asset-check/actions/workflows/ci.yml)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/bzucker4)
 
-Check that your build produced the files you plan to release and that GitHub received them. Release Asset Check flags missing, empty, incomplete, and oversized files. Each run writes a job summary and a JSON report.
+A successful build can still leave a release without its files. Release Asset Check flags missing, empty, incomplete, or oversized assets and writes a job summary and JSON report.
+
+**Choose where to check.** [Inspect the build directory](#check-build-output-before-uploading) before upload, or [inspect the published release](#check-a-github-release-after-uploading) to catch files that never reached GitHub. Use both when packaging and upload are separate steps.
 
 ## Check build output before uploading
 
