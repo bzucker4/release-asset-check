@@ -7,6 +7,12 @@ A successful build can still leave a release without its files. Release Asset Ch
 
 **Choose where to check.** [Inspect the build directory](#check-build-output-before-uploading) before upload, or [inspect the published release](#check-a-github-release-after-uploading) to catch files that never reached GitHub. Use both when packaging and upload are separate steps.
 
+**One file never reached the release**
+
+![Example for Release Asset Check. main.js, Present. manifest.json, Present. styles.css, Missing.](docs/atlas-example.png)
+
+Require all three files. If the upload omits `styles.css`, inspect the upload step before rebuilding the plugin.
+
 ## Check build output before uploading
 
 Add this after your build. Set `directory` to the directory where it puts release assets. For an Obsidian plugin release, use the filenames required by your plugin. Omit `styles.css` if your plugin has no stylesheet.
